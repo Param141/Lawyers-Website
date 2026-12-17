@@ -19,7 +19,7 @@ const tiers = [
   {
     dir: 'tier2-chamber',
     name: 'Tier 2: Chamber portal',
-    sample: 'High Court advocate, New Delhi',
+    sample: 'Adv. Ananya Mehrotra, High Court of Delhi',
     note: 'Structured multi-page portal: profile, practice areas, matters, legal notes, contact.',
   },
   {

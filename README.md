@@ -6,7 +6,7 @@ Three sample websites for Indian advocates, one per pitch tier, built from a sin
 | --- | --- | --- |
 | Demo index | `scripts/assemble.mjs` generates it | https://param141.github.io/Lawyers-Website/ |
 | Tier 1, Flagship chambers | `tier1-flagship/` | https://param141.github.io/Lawyers-Website/tier1-flagship/ |
-| Tier 2, Chamber portal | `tier2-chamber/` (in progress) | https://param141.github.io/Lawyers-Website/tier2-chamber/ |
+| Tier 2, Chamber portal | `tier2-chamber/` | https://param141.github.io/Lawyers-Website/tier2-chamber/ |
 | Tier 3, Essentials | `tier3-essentials/` (in progress) | https://param141.github.io/Lawyers-Website/tier3-essentials/ |
 
 Every name, enrolment number, address and contact detail in these demos is a fictional placeholder.
@@ -38,6 +38,12 @@ npm install
 ```powershell
 npm run dev:tier1
 ```
+
+```powershell
+npm run dev:tier2
+```
+
+Tier 2 uses hash URLs for its pages (for example `.../tier2-chamber/#/practice`), so every page loads on GitHub Pages without server rewrites.
 
 To check the production build exactly as GitHub Pages will serve it:
 

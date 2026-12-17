@@ -1,0 +1,37 @@
+/* Design tokens: Tier 2 Chamber portal (paper, navy ink, red file tape).
+   Swap these values to re-skin the whole site. */
+:root {
+  /* colour */
+  --c-paper: #fafaf8;     /* page */
+  --c-tint: #eef1f5;      /* alternate bands */
+  --c-ink: #16233b;       /* text, header, primary buttons */
+  --c-ink-2: #2b3a57;     /* hover on ink */
+  --c-tape: #8e1f2c;      /* red file tape: accent */
+  --c-slate: #5b6574;     /* secondary text */
+  --c-line: #dadee4;      /* hairlines */
+  --c-white: #ffffff;
+
+  /* type */
+  --f-serif: 'Spectral', Georgia, 'Times New Roman', serif;
+  --f-sans: 'IBM Plex Sans Variable', 'Segoe UI', system-ui, sans-serif;
+
+  /* scale (ratio 1.25 from 17px) */
+  --t-xs: 0.8125rem;
+  --t-sm: 0.9375rem;
+  --t-base: 1.0625rem;
+  --t-md: 1.3125rem;
+  --t-lg: 1.65rem;
+  --t-xl: clamp(1.9rem, 3.4vw, 2.5rem);
+  --t-2xl: clamp(2.6rem, 6vw, 4.4rem);
+
+  /* space */
+  --s-1: 0.5rem;
+  --s-2: 1rem;
+  --s-3: 1.5rem;
+  --s-4: 2.5rem;
+  --s-5: 4rem;
+
+  --measure: 68ch;
+  --page: min(1180px, 100% - 2 * clamp(1.25rem, 4vw, 2.5rem));
+  --radius: 4px;
+}

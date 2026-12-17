@@ -1,0 +1,111 @@
+import { useEffect, useId, useRef, useState, type SyntheticEvent } from 'react';
+import { advocate, disclaimer } from '../data/advocate';
+import { CloseIcon } from './Icons';
+
+interface DisclaimerGateProps {
+  open: boolean;
+  /** 'gate' blocks the site until agreed; 'review' is reopened from the footer. */
+  mode: 'gate' | 'review';
+  onAgree: () => void;
+  onClose: () => void;
+}
+
+/**
+ * Bar Council of India Rule 36 disclaimer.
+ * Native modal <dialog>: the page behind becomes inert and focus stays inside.
+ * In gate mode, Escape does not dismiss it.
+ */
+export function DisclaimerGate({ open, mode, onAgree, onClose }: DisclaimerGateProps) {
+  const ref = useRef<HTMLDialogElement>(null);
+  const [showFull, setShowFull] = useState(false);
+  const [declined, setDeclined] = useState(false);
+  const titleId = useId();
+  const descId = useId();
+
+  useEffect(() => {
+    const dialog = ref.current;
+    if (!dialog) return;
+    if (open && !dialog.open) {
+      setDeclined(false);
+      dialog.showModal();
+      document.documentElement.classList.add('is-locked');
+    } else if (!open && dialog.open) {
+      dialog.close();
+      document.documentElement.classList.remove('is-locked');
+    }
+  }, [open]);
+
+  const handleCancel = (event: SyntheticEvent<HTMLDialogElement>) => {
+    event.preventDefault();
+    if (mode === 'review') onClose();
+  };
+
+  return (
+    <dialog ref={ref} className="gate" aria-labelledby={titleId} aria-describedby={descId} onCancel={handleCancel}>
+      <div className="gate__tape" aria-hidden="true" />
+      <div className="gate__panel">
+        {mode === 'review' && (
+          <button type="button" className="gate__close" onClick={onClose} aria-label="Close disclaimer">
+            <CloseIcon />
+          </button>
+        )}
+
+        <p className="gate__org">
+          {advocate.name}, {advocate.designation}
+        </p>
+        <h2 id={titleId} className="gate__title">
+          {disclaimer.title}
+        </h2>
+
+        {declined ? (
+          <div className="gate__declined" role="status">
+            <p>
+              You have not accepted the disclaimer, so the website will remain closed. You may close this tab, or return
+              to the disclaimer.
+            </p>
+            <button type="button" className="btn btn--outline" onClick={() => setDeclined(false)}>
+              Return to disclaimer
+            </button>
+          </div>
+        ) : (
+          <>
+            <div id={descId} className="gate__body">
+              <p>{disclaimer.intro}</p>
+              <ol className="gate__points">
+                {disclaimer.points.map((p) => (
+                  <li key={p}>{p}</li>
+                ))}
+              </ol>
+              <button
+                type="button"
+                className="text-button"
+                aria-expanded={showFull}
+                aria-controls={`${descId}-full`}
+                onClick={() => setShowFull((v) => !v)}
+              >
+                {showFull ? 'Hide full disclaimer' : 'Read full disclaimer'}
+              </button>
+              <div id={`${descId}-full`} className="gate__full" hidden={!showFull}>
+                {disclaimer.full.map((p) => (
+                  <p key={p}>{p}</p>
+                ))}
+              </div>
+              <p className="gate__demo">{disclaimer.demoNote}</p>
+            </div>
+
+            <div className="gate__actions">
+              <button type="button" className="btn btn--primary" onClick={onAgree} autoFocus>
+                {mode === 'gate' ? 'I agree & enter site' : 'I agree, return to site'}
+              </button>
+              {mode === 'gate' && (
+                <button type="button" className="btn btn--outline" onClick={() => setDeclined(true)}>
+                  I do not agree
+                </button>
+              )}
+            </div>
+          </>
+        )}
+      </div>
+    </dialog>
+  );
+}

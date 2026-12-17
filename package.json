@@ -2,9 +2,10 @@
   "name": "lawyers-website",
   "private": true,
   "description": "PS Orbit Studio sample advocate websites (three tiers), deployed to GitHub Pages.",
-  "workspaces": ["tier1-flagship"],
+  "workspaces": ["tier1-flagship", "tier2-chamber"],
   "scripts": {
     "dev:tier1": "npm run dev -w tier1-flagship",
+    "dev:tier2": "npm run dev -w tier2-chamber",
     "build": "npm run build --workspaces --if-present && node scripts/assemble.mjs",
     "preview": "npx --yes serve _site -l 4173"
   }
