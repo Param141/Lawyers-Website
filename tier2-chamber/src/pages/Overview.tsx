@@ -1,12 +1,14 @@
 import { advocate, focus, notes, practiceAreas, steps } from '../data/advocate';
 import { Link } from '../lib/router';
 import { EnrolmentCard } from '../components/EnrolmentCard';
+import { Portrait } from '../components/Portrait';
 
 export function Overview() {
   return (
     <>
       <section className="intro">
         <div className="wrap intro__grid">
+          <Portrait variant="intro" />
           <div className="intro__text">
             <span className="tape tape--tall" aria-hidden="true" />
             <p className="intro__designation">{advocate.designation}</p>

@@ -1,4 +1,5 @@
 import { chamber, courtStrip } from '../data/chamber';
+import { Portrait } from './Portrait';
 
 interface HeroProps {
   /** Plays the one entrance sequence once the disclaimer is accepted. */
@@ -13,6 +14,7 @@ export function Hero({ entered }: HeroProps) {
       <div className="hero__engraving" aria-hidden="true" />
       <div className="wrap hero__inner">
         <p className="hero__firm">
+          <Portrait variant="thumb" />
           {chamber.fullName}
           <span> {chamber.descriptor}</span>
         </p>

@@ -1,6 +1,7 @@
 import { advocate } from '../data/advocate';
 import { PageHeader } from '../components/PageHeader';
 import { EnrolmentCard } from '../components/EnrolmentCard';
+import { Portrait } from '../components/Portrait';
 
 export function Profile() {
   return (
@@ -39,7 +40,8 @@ export function Profile() {
             ))}
           </ul>
         </div>
-        <aside>
+        <aside className="profile-aside">
+          <Portrait variant="aside" />
           <EnrolmentCard />
         </aside>
       </div>

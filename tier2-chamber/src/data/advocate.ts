@@ -76,6 +76,17 @@ export const advocate = {
   },
 };
 
+/**
+ * Portrait: drop a 3:4 image at public/assets/mehrotra-portrait.jpg.
+ * Until the file exists, the site shows the monogram instead.
+ */
+export const portrait = {
+  src: 'assets/mehrotra-portrait.jpg',
+  alt: 'Adv. Ananya Mehrotra, chamber portrait',
+  caption: 'Adv. Ananya Mehrotra, chamber portrait',
+  credit: 'Illustrative portrait for this demo.',
+};
+
 export const nav = [
   { path: '/', label: 'Overview' },
   { path: '/profile', label: 'Profile' },

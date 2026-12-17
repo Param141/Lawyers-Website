@@ -70,6 +70,17 @@ export const chamber = {
     'The chambers does not accept briefs or instructions through this website.',
 };
 
+/**
+ * Portrait: drop a 3:4 image at public/assets/kulkarni-portrait.jpg.
+ * Until the file exists, the site shows the engraved seal instead.
+ */
+export const portrait = {
+  src: 'assets/kulkarni-portrait.jpg',
+  alt: 'Adv. Raghavendra Kulkarni, chamber portrait',
+  caption: 'Adv. Raghavendra Kulkarni, chamber portrait',
+  credit: 'Illustrative portrait for this demo.',
+};
+
 export const navSections = [
   { id: 'profile', label: 'Profile' },
   { id: 'practice', label: 'Practice areas' },

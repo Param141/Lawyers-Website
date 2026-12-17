@@ -1,5 +1,5 @@
 import { chamber, members, philosophy, timeline } from '../data/chamber';
-import { Seal } from './Seal';
+import { Portrait } from './Portrait';
 
 export function Profile() {
   return (
@@ -10,15 +10,7 @@ export function Profile() {
         </h2>
 
         <div className="profile__grid">
-          <figure className="plate">
-            <div className="plate__face">
-              <Seal initials={chamber.initials} size={180} className="plate__seal" />
-            </div>
-            <figcaption className="plate__caption">
-              <strong>{chamber.advocate}</strong>
-              <span>Principal advocate</span>
-            </figcaption>
-          </figure>
+          <Portrait variant="plate" />
 
           <div className="profile__text">
             <blockquote className="profile__quote">

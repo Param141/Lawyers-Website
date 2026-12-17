@@ -1,4 +1,4 @@
-import { advocate, courts, nav, notes, notesIntro, practiceAreas } from '../data/advocate';
+import { advocate, courts, nav, notes, notesIntro, portrait, practiceAreas } from '../data/advocate';
 import { each, esc, telHref } from '../lib/html';
 import { icons, jaaliArch } from './icons';
 
@@ -41,7 +41,13 @@ export function hero(): string {
 export function background(): string {
   return `<section id="background" class="section" aria-labelledby="bg-title">
   <div class="wrap two-col">
-    <h2 id="bg-title" class="section__title">Background</h2>
+    <div class="bg-side">
+      <h2 id="bg-title" class="section__title">Background</h2>
+      <figure class="portrait">
+        <img class="portrait__img" src="${esc(portrait.src)}" alt="${esc(portrait.alt)}" width="900" height="1200" loading="lazy" decoding="async" onerror="this.closest('figure').hidden=true">
+        <figcaption>${esc(portrait.caption)}<span>${esc(portrait.credit)}</span></figcaption>
+      </figure>
+    </div>
     <div class="prose">
       ${each(advocate.background, (p) => `<p>${esc(p)}</p>`)}
       <p class="meta-line">Languages: ${esc(advocate.languages)}</p>

@@ -54,6 +54,18 @@ export const advocate = {
   },
 };
 
+/**
+ * Portrait: drop a 3:4 image at public/assets/awasthi-portrait.jpg.
+ * Until the file exists, the site shows the initials instead.
+ */
+export const portrait = {
+  src: 'assets/awasthi-portrait.jpg',
+  alt: 'Adv. Saurabh Awasthi, chamber portrait',
+  caption: 'Adv. Saurabh Awasthi, chamber portrait',
+  credit: 'Illustrative portrait for this demo.',
+  initials: 'SA',
+};
+
 export const nav = [
   { id: 'background', label: 'Background' },
   { id: 'enrolment', label: 'Enrolment & courts' },

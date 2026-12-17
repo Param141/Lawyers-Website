@@ -88,3 +88,15 @@ One-time setup on GitHub: **Settings → Pages → Source: GitHub Actions**.
 4. Push.
 
 See [INTEGRATION.md](INTEGRATION.md) for using these demos inside psorbit.com.
+
+## Advocate portraits
+
+Each tier shows one portrait from its own `public/assets/` folder:
+
+| Tier | File | Where it appears |
+| --- | --- | --- |
+| 1 | `tier1-flagship/public/assets/kulkarni-portrait.jpg` | Profile section (brass frame) and beside the chamber name in the hero |
+| 2 | `tier2-chamber/public/assets/mehrotra-portrait.jpg` | Overview intro and the Profile page sidebar (matted frame) |
+| 3 | `tier3-essentials/public/assets/awasthi-portrait.jpg` | Background section (soft-cornered card) |
+
+The portraits are AI-generated illustrations of fictional advocates, captioned on the sites as illustrative. For a real client, replace the file with their photograph (3:4, about 900×1200 px, under 150 KB) and update `portrait` in the tier's `src/data` file. If an image is missing, Tier 1 falls back to the engraved seal and Tiers 2 and 3 hide the frame.

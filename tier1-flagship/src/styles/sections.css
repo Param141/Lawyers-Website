@@ -374,7 +374,7 @@
 }
 
 .plate__face {
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 3 / 4;
   border-radius: var(--radius-lg);
   display: grid;
   place-items: center;
@@ -1122,4 +1122,108 @@
   .gate__panel {
     padding: var(--s-3);
   }
+}
+
+/* ---------- portrait (brass frame) ---------- */
+.portrait--plate {
+  margin: 0;
+}
+
+.portrait__frame {
+  aspect-ratio: 3 / 4;
+  padding: 10px;
+  border-radius: 4px;
+  background: linear-gradient(150deg, #e2c68b, var(--c-brass) 40%, var(--c-brass-deep) 75%, #d6b46e);
+  box-shadow: 0 30px 60px -30px rgb(0 0 0 / 0.9);
+}
+
+.portrait__frame > * {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 2px;
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.35);
+}
+
+.portrait__img {
+  object-fit: cover;
+  object-position: 50% 25%;
+  background: var(--c-panel);
+}
+
+.portrait--plate.is-empty .portrait__frame {
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(circle at 50% 40%, rgb(198 161 91 / 0.18), transparent 60%),
+    repeating-radial-gradient(circle at 50% 40%, transparent 0 7px, rgb(198 161 91 / 0.05) 7px 8px),
+    var(--c-panel);
+  border: 1px solid var(--c-line);
+  padding: 0;
+}
+
+.portrait--plate.is-empty .portrait__seal {
+  width: 55%;
+  height: auto;
+  color: var(--c-brass);
+  box-shadow: none;
+}
+
+.portrait__caption {
+  display: grid;
+  gap: 0.15rem;
+  padding-top: 0.9rem;
+  font-size: var(--t-sm);
+}
+
+.portrait__caption strong {
+  font-family: var(--f-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.portrait__caption span {
+  font-size: var(--t-xs);
+  color: var(--c-muted);
+  font-style: italic;
+}
+
+.hero__firm {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.9rem;
+}
+
+.portrait--thumb {
+  flex: none;
+  display: inline-block;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  padding: 2px;
+  background: linear-gradient(150deg, #e2c68b, var(--c-brass-deep));
+  overflow: hidden;
+}
+
+.portrait--thumb .portrait__img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+}
+
+.portrait--thumb.is-empty {
+  background: none;
+  padding: 0;
+  width: auto;
+  height: auto;
+}
+
+.portrait--thumb .portrait__seal {
+  color: var(--c-brass);
+  display: block;
+  width: 44px;
+  height: 44px;
 }

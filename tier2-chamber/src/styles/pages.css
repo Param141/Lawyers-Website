@@ -511,3 +511,82 @@
     gap: 0.1rem;
   }
 }
+
+/* ---------- portrait (matted, framed like a certificate) ---------- */
+.portrait {
+  margin: 0;
+}
+
+.portrait__mat {
+  padding: 12px;
+  background: var(--c-white);
+  border: 1px solid var(--c-ink);
+  outline: 1px solid var(--c-line);
+  outline-offset: 5px;
+  box-shadow: 0 18px 40px -24px rgb(22 35 59 / 0.55);
+}
+
+.portrait__img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  object-position: 50% 30%;
+  background: var(--c-tint);
+}
+
+.portrait__caption {
+  display: grid;
+  gap: 0.1rem;
+  margin-top: 1rem;
+  font-family: var(--f-serif);
+  font-size: var(--t-sm);
+  color: var(--c-ink);
+}
+
+.portrait__caption span {
+  font-family: var(--f-sans);
+  font-size: var(--t-xs);
+  color: var(--c-slate);
+}
+
+.intro__grid {
+  grid-template-columns: minmax(200px, 0.62fr) minmax(0, 1.25fr) minmax(0, 1fr);
+}
+
+.portrait--intro .portrait__img {
+  aspect-ratio: 4 / 5;
+}
+
+.profile-aside {
+  display: grid;
+  gap: var(--s-4);
+}
+
+.portrait--aside {
+  max-width: 340px;
+}
+
+@media (max-width: 1100px) {
+  .intro__grid {
+    grid-template-columns: minmax(180px, 0.75fr) minmax(0, 1.5fr);
+  }
+  .intro__grid > .record,
+  .intro__grid > :last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 640px) {
+  .intro__grid {
+    grid-template-columns: 1fr;
+  }
+  .portrait--intro {
+    order: 2;
+    max-width: 240px;
+  }
+  .intro__grid > :last-child {
+    order: 3;
+  }
+}
