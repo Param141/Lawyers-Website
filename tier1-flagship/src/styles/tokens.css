@@ -1,0 +1,42 @@
+/* Design tokens: Tier 1 Flagship (charcoal + brass).
+   Swap these values to re-skin the whole site. */
+:root {
+  /* colour */
+  --c-ground: #1c1b18;      /* warm charcoal page */
+  --c-panel: #26241f;       /* raised panels */
+  --c-panel-2: #302d27;     /* hover / nested */
+  --c-line: #3c3830;        /* hairlines */
+  --c-text: #ece4d3;        /* parchment */
+  --c-muted: #958c7b;       /* secondary text */
+  --c-brass: #c6a15b;       /* accent */
+  --c-brass-deep: #8f7037;  /* accent shade, engraving lines */
+  --c-ink-on-brass: #1c1b18;
+
+  /* type */
+  --f-display: 'Big Shoulders Display Variable', 'Arial Narrow', sans-serif;
+  --f-body: 'Source Serif 4 Variable', Georgia, 'Times New Roman', serif;
+
+  /* modular scale, ratio ~1.333 from 18px body */
+  --t-xs: 0.8125rem;
+  --t-sm: 0.9375rem;
+  --t-base: 1.125rem;
+  --t-md: 1.5rem;
+  --t-lg: 2rem;
+  --t-xl: clamp(2.5rem, 5vw, 3.6rem);
+  --t-2xl: clamp(3.2rem, 8vw, 6rem);
+  --t-hero: clamp(4.5rem, 25vw, 21rem);
+
+  /* space */
+  --s-1: 0.5rem;
+  --s-2: 1rem;
+  --s-3: 1.5rem;
+  --s-4: 2.5rem;
+  --s-5: 4rem;
+  --s-6: 6.5rem;
+
+  --measure: 64ch;
+  --page: min(1240px, 100% - 2 * clamp(1.25rem, 4vw, 3rem));
+  --radius-sm: 3px;
+  --radius-lg: 14px;
+  --ease: cubic-bezier(0.2, 0.7, 0.1, 1);
+}
