@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState, type SyntheticEvent } from 'react';
+import { useEffect, useId, useRef, useState, type KeyboardEvent, type SyntheticEvent } from 'react';
 import { advocate, disclaimer } from '../data/advocate';
 import { CloseIcon } from './Icons';
 
@@ -40,8 +40,25 @@ export function DisclaimerGate({ open, mode, onAgree, onClose }: DisclaimerGateP
     if (mode === 'review') onClose();
   };
 
+  // Browsers may ignore preventDefault on 'cancel' before any user interaction,
+  // so also stop Escape at keydown, and reopen if the gate closes without agreement.
+  const handleKeyDown = (event: KeyboardEvent<HTMLDialogElement>) => {
+    if (event.key === 'Escape' && mode === 'gate') event.preventDefault();
+  };
+  const handleClose = () => {
+    if (mode === 'gate' && open) {
+      ref.current?.showModal();
+      return;
+    }
+    // Closed natively (for example by Escape while reviewing): keep state in step.
+    document.documentElement.classList.remove('is-locked');
+    if (open) onClose();
+  };
+
   return (
-    <dialog ref={ref} className="gate" aria-labelledby={titleId} aria-describedby={descId} onCancel={handleCancel}>
+    <dialog ref={ref} className="gate" aria-labelledby={titleId} aria-describedby={descId} onCancel={handleCancel}
+      onKeyDown={handleKeyDown}
+      onClose={handleClose}>
       <div className="gate__tape" aria-hidden="true" />
       <div className="gate__panel">
         {mode === 'review' && (

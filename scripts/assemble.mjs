@@ -25,8 +25,8 @@ const tiers = [
   {
     dir: 'tier3-essentials',
     name: 'Tier 3: Essentials',
-    sample: 'District court practitioner, Lucknow',
-    note: 'Fast single page: background, enrolment, courts, practice areas, chamber address.',
+    sample: 'Adv. Saurabh Awasthi, District and Sessions Court, Lucknow',
+    note: 'Fast single page with a lean script bundle: background, enrolment and courts, practice areas, notes, chamber.',
   },
 ];
 

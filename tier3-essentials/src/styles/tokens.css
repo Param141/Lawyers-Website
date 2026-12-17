@@ -1,0 +1,36 @@
+/* Design tokens: Tier 3 Essentials (sage paper, court green, ochre jaali).
+   Swap these values to re-skin the whole site. */
+:root {
+  --c-paper: #f3f5f0;     /* page */
+  --c-tint: #e6ece4;      /* alternate sections */
+  --c-card: #fbfcfa;      /* cards */
+  --c-green: #1e4a40;     /* primary: headings, buttons, header */
+  --c-green-deep: #143630;
+  --c-ochre: #b8742a;     /* accent */
+  --c-ochre-soft: #e3a95c;
+  --c-ink: #1b2420;       /* body text */
+  --c-muted: #5e6b65;
+  --c-line: #d3dad3;
+
+  --f-head: 'Literata Variable', Georgia, serif;
+  --f-body: 'Atkinson Hyperlegible Next Variable', 'Segoe UI', system-ui, sans-serif;
+
+  --t-xs: 0.8125rem;
+  --t-sm: 0.9375rem;
+  --t-base: 1.0625rem;
+  --t-md: 1.25rem;
+  --t-lg: 1.6rem;
+  --t-xl: clamp(1.8rem, 3.6vw, 2.4rem);
+  --t-hero: clamp(2.5rem, 6.4vw, 4.4rem);
+
+  --s-1: 0.5rem;
+  --s-2: 1rem;
+  --s-3: 1.5rem;
+  --s-4: 2.5rem;
+  --s-5: 4.5rem;
+
+  --page: min(1120px, 100% - 2 * clamp(1.1rem, 4vw, 2.5rem));
+  --measure: 66ch;
+  --radius: 8px;
+  --header-h: 64px;
+}
