@@ -41,6 +41,8 @@ export const advocate = {
     'He works in Hindi and English, and keeps a small chamber at the civil court compound.',
   ],
   languages: 'Hindi and English',
+  practiceSince: 'Since 2023',
+  courtsSummary: 'District and Sessions Court, Lucknow; Lucknow Bench of the High Court',
   chamber: {
     lines: ['Chamber No. 00, Advocates’ Chamber Block', 'Civil Court Compound', 'Lucknow 226 001, Uttar Pradesh'],
     phone: '+91 522 000 0000',
@@ -56,7 +58,7 @@ export const advocate = {
 
 /**
  * Portrait: drop a 3:4 image at public/assets/awasthi-portrait.jpg.
- * Until the file exists, the site shows the initials instead.
+ * Shown in the hero. If the file is missing, the frame is hidden.
  */
 export const portrait = {
   src: 'assets/awasthi-portrait.jpg',

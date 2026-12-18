@@ -1,4 +1,4 @@
-import { chamber, footer, navSections } from '../data/chamber';
+import { chamber, footer } from '../data/chamber';
 
 interface FooterProps {
   onOpenDisclaimer: () => void;
@@ -14,20 +14,12 @@ export function Footer({ onOpenDisclaimer }: FooterProps) {
         </p>
 
         <div className="footer__row">
-          <nav aria-label="Footer">
-            <ul className="footer__links">
-              {navSections.map((s) => (
-                <li key={s.id}>
-                  <a href={`#${s.id}`}>{s.label}</a>
-                </li>
-              ))}
-              <li>
-                <button type="button" className="footer__disclaimer" onClick={onOpenDisclaimer}>
-                  Bar Council disclaimer
-                </button>
-              </li>
-            </ul>
-          </nav>
+          <button type="button" className="footer__disclaimer" onClick={onOpenDisclaimer}>
+            Bar Council disclaimer
+          </button>
+          <a className="footer__top" href="#top">
+            Back to top
+          </a>
         </div>
 
         <div className="footer__fine">

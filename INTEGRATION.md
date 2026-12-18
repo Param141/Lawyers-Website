@@ -71,7 +71,7 @@ Each tier is organised so that parts can be copied across without untangling the
 | A section in Tier 1 or 2 (React) | `tier1-flagship/src/components/<Section>.tsx`, `tier2-chamber/src/components/` and `tier2-chamber/src/pages/` |
 | A section in Tier 3 (plain TypeScript) | `tier3-essentials/src/components/sections.ts`. Each function returns an HTML string, so it ports to any framework. |
 | The BCI disclaimer gate | Tiers 1 and 2: `src/components/DisclaimerGate.tsx` and `src/lib/useDisclaimer.ts`. Tier 3: `src/components/chrome.ts` and `src/lib/disclaimer.ts`. |
-| The Lucknow jaali arch (SVG) | `tier3-essentials/src/components/icons.ts`, `jaaliArch()` |
+| Hero portrait card and Background summary card | `tier3-essentials/src/components/sections.ts` (`hero()`, `background()`), styles at the end of `src/styles/sections.css` |
 
 A suggested prompt for Antigravity, run in the psorbit.com project with this repository available:
 

@@ -12,27 +12,3 @@ export const icons = {
   close: svg('<path d="M6 6l12 12M18 6 6 18"/>'),
 };
 
-/**
- * Arched window filled with a jaali (pierced-stone lattice) of overlapping
- * circles, after the screens of Lucknow's Nawabi buildings. Pure SVG.
- */
-export function jaaliArch(): string {
-  return `<svg class="jaali" viewBox="0 0 200 260" role="presentation" aria-hidden="true" focusable="false">
-  <defs>
-    <pattern id="jaali-cell" width="24" height="24" patternUnits="userSpaceOnUse">
-      <circle cx="0" cy="0" r="12" />
-      <circle cx="24" cy="0" r="12" />
-      <circle cx="0" cy="24" r="12" />
-      <circle cx="24" cy="24" r="12" />
-      <circle cx="12" cy="12" r="12" />
-      <circle cx="12" cy="12" r="2.2" class="jaali__dot" />
-    </pattern>
-    <clipPath id="jaali-arch">
-      <path d="M8 252V122C8 72 58 52 100 10c42 42 92 62 92 112v130Z" />
-    </clipPath>
-  </defs>
-  <path class="jaali__frame" d="M2 258V120C2 66 54 46 100 2c46 44 98 64 98 118v138Z" />
-  <rect class="jaali__fill" width="200" height="260" clip-path="url(#jaali-arch)" />
-  <rect width="200" height="260" fill="url(#jaali-cell)" class="jaali__lattice" clip-path="url(#jaali-arch)" />
-</svg>`;
-}

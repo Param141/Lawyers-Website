@@ -120,56 +120,16 @@
 }
 
 .hero__art {
-  justify-self: center;
-  width: min(300px, 100%);
-}
-
-.jaali {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-.jaali__frame {
-  fill: none;
-  stroke: var(--c-ochre);
-  stroke-width: 3;
-}
-
-.jaali__fill {
-  fill: var(--c-green);
-}
-
-.jaali__lattice circle {
-  fill: none;
-  stroke: var(--c-ochre-soft);
-  stroke-width: 1.1;
-  opacity: 0.75;
-}
-
-.jaali__lattice .jaali__dot {
-  fill: var(--c-ochre-soft);
-  stroke: none;
-}
-
-#jaali-cell circle {
-  fill: none;
-  stroke: var(--c-ochre-soft);
-  stroke-width: 1.1;
-  opacity: 0.8;
-}
-
-#jaali-cell .jaali__dot {
-  fill: var(--c-ochre-soft);
-  stroke: none;
+  justify-self: end;
+  width: min(340px, 100%);
 }
 
 /* one quiet entrance once the disclaimer is accepted */
 .is-entered .hero__art {
-  animation: arch-in 0.9s cubic-bezier(0.2, 0.7, 0.1, 1);
+  animation: portrait-in 0.9s cubic-bezier(0.2, 0.7, 0.1, 1);
 }
 
-@keyframes arch-in {
+@keyframes portrait-in {
   from {
     opacity: 0;
     transform: translateY(18px);
@@ -628,9 +588,8 @@
     grid-template-columns: 1fr;
   }
   .hero__art {
-    width: min(220px, 60%);
+    width: min(260px, 70%);
     justify-self: start;
-    grid-row: 1;
   }
   .cards,
   .practice {
@@ -670,7 +629,7 @@
     border-top: 1px solid var(--c-line);
   }
   .hero__art {
-    width: 150px;
+    width: min(240px, 78%);
   }
   .gate {
     padding: var(--s-3);
@@ -738,4 +697,47 @@
   .portrait {
     max-width: 260px;
   }
+}
+
+/* ---------- hero portrait + background summary ---------- */
+.portrait--hero {
+  max-width: none;
+}
+
+.portrait--hero .portrait__img {
+  aspect-ratio: 3 / 4;
+  object-position: 50% 30%;
+}
+
+.glance {
+  display: grid;
+  margin: 0;
+  max-width: 320px;
+  padding: 0.4rem 1.1rem;
+  background: var(--c-card);
+  border: 1px solid var(--c-line);
+  border-left: 3px solid var(--c-ochre);
+  border-radius: 4px var(--radius) var(--radius) 4px;
+}
+
+.glance div {
+  display: grid;
+  gap: 0.1rem;
+  padding-block: 0.7rem;
+}
+
+.glance div + div {
+  border-top: 1px solid var(--c-line);
+}
+
+.glance dt {
+  font-size: var(--t-xs);
+  color: var(--c-muted);
+}
+
+.glance dd {
+  margin: 0;
+  font-family: var(--f-head);
+  font-size: var(--t-sm);
+  color: var(--c-green);
 }

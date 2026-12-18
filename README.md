@@ -16,7 +16,7 @@ Every name, enrolment number, case reference, address and contact detail in thes
 | | Tier 3, Essentials | Tier 2, Chamber portal | Tier 1, Flagship chambers |
 | --- | --- | --- | --- |
 | Layout | Single page, anchor navigation | Seven pages with hash routing | Long editorial page, full-screen menu |
-| Look | Sage, court green and ochre, with a Lucknow jaali arch | White, navy and red file tape | Charcoal and brass, oversized display type |
+| Look | Sage, court green and ochre, with the advocate's portrait in the hero | White, navy and red file tape | Charcoal and brass, oversized display type |
 | Content | Background, enrolment and courts, practice areas, notes, chamber | Adds a full profile, notable matters with a filter, separate note pages and a full disclaimer page | Adds practice rows by forum, an areas-of-engagement table, an advocates-in-chambers roll and a brass nameplate |
 | Stack | Plain TypeScript, about 6 KB of gzipped JS | React + TypeScript | React + TypeScript |
 
@@ -97,6 +97,11 @@ Each tier shows one portrait from its own `public/assets/` folder:
 | --- | --- | --- |
 | 1 | `tier1-flagship/public/assets/kulkarni-portrait.jpg` | Profile section (brass frame) and beside the chamber name in the hero |
 | 2 | `tier2-chamber/public/assets/mehrotra-portrait.jpg` | Overview intro and the Profile page sidebar (matted frame) |
-| 3 | `tier3-essentials/public/assets/awasthi-portrait.jpg` | Background section (soft-cornered card) |
+| 3 | `tier3-essentials/public/assets/awasthi-portrait.jpg` | Hero, right column (soft-cornered card with ochre keyline) |
 
 The portraits are AI-generated illustrations of fictional advocates, captioned on the sites as illustrative. For a real client, replace the file with their photograph (3:4, about 900×1200 px, under 150 KB) and update `portrait` in the tier's `src/data` file. If an image is missing, Tier 1 falls back to the engraved seal and Tiers 2 and 3 hide the frame.
+
+## Layout notes
+
+- **Tier 1 header:** from 1180px wide, the six section links (Profile to Chamber & contact) sit in the header beside **Menu**, and the link for the section you're reading is underlined in brass. Below 1180px only **Menu** shows, and it opens the full-screen menu. The footer no longer repeats the section links. It keeps the Bar Council disclaimer link, a "Back to top" link and the Rule 36 and placeholder notes.
+- **Tier 3 hero:** the right column shows Adv. Saurabh Awasthi's portrait (full head and collar bands in frame) with its caption, in place of the earlier jaali arch. On phones it sits below the name and buttons. The Background section now has a short summary card (enrolment, independent practice, courts, languages, meetings) so the photo isn't shown twice.

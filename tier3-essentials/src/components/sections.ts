@@ -1,6 +1,6 @@
 import { advocate, courts, nav, notes, notesIntro, portrait, practiceAreas } from '../data/advocate';
 import { each, esc, telHref } from '../lib/html';
-import { icons, jaaliArch } from './icons';
+import { icons } from './icons';
 
 export function header(): string {
   return `<header class="site-header">
@@ -33,7 +33,10 @@ export function hero(): string {
         <a class="btn btn--line" href="#chamber">Chamber address</a>
       </div>
     </div>
-    <div class="hero__art">${jaaliArch()}</div>
+    <figure class="portrait portrait--hero hero__art">
+      <img class="portrait__img" src="${esc(portrait.src)}" alt="${esc(portrait.alt)}" width="900" height="1200" decoding="async" fetchpriority="high" onerror="this.closest('figure').hidden=true">
+      <figcaption>${esc(portrait.caption)}<span>${esc(portrait.credit)}</span></figcaption>
+    </figure>
   </div>
 </section>`;
 }
@@ -43,14 +46,16 @@ export function background(): string {
   <div class="wrap two-col">
     <div class="bg-side">
       <h2 id="bg-title" class="section__title">Background</h2>
-      <figure class="portrait">
-        <img class="portrait__img" src="${esc(portrait.src)}" alt="${esc(portrait.alt)}" width="900" height="1200" loading="lazy" decoding="async" onerror="this.closest('figure').hidden=true">
-        <figcaption>${esc(portrait.caption)}<span>${esc(portrait.credit)}</span></figcaption>
-      </figure>
+      <dl class="glance">
+        <div><dt>Enrolled</dt><dd>${esc(advocate.enrolment.year)}, ${esc(advocate.enrolment.council)}</dd></div>
+        <div><dt>Independent practice</dt><dd>${esc(advocate.practiceSince)}</dd></div>
+        <div><dt>Courts</dt><dd>${esc(advocate.courtsSummary)}</dd></div>
+        <div><dt>Languages</dt><dd>${esc(advocate.languages)}</dd></div>
+        <div><dt>Meetings</dt><dd>By prior appointment</dd></div>
+      </dl>
     </div>
     <div class="prose">
       ${each(advocate.background, (p) => `<p>${esc(p)}</p>`)}
-      <p class="meta-line">Languages: ${esc(advocate.languages)}</p>
     </div>
   </div>
 </section>`;
